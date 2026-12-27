@@ -13,13 +13,13 @@ Contact me by [email](mailto:aaryankrishna009@gmail.com) or on [LinkedIn](https:
 | Project | What it is | Case study |
 | --- | --- | --- |
 | Poppin | Website and organiser dashboard for a flea market brand in Patna | [Read](https://aaryankrishna.vercel.app/projects/poppinflea) |
-| RexAI | Career guidance with AI-generated courses, interview practice and a resume builder | [Read](https://aaryankrishna.vercel.app/projects/rexai) |
+| RexAI | Compares a job posting with your resume, then helps you fix the gaps and practise | [Read](https://aaryankrishna.vercel.app/projects/rexai) |
 | Dynamic Branch Prediction Unit | Branch predictor in Verilog, built into a five-stage RISC-V pipeline | [Read](https://aaryankrishna.vercel.app/projects/branch-prediction) |
 | Private Network Platform | DNS, HTTPS, load balancing and failover on four laptops, with no cloud | [Read](https://aaryankrishna.vercel.app/projects/private-network) |
 | ResearchScope AI | Research assistant that turns a medical question into a sourced report | [Read](https://aaryankrishna.vercel.app/projects/researchscope) |
 | UK Road Safety Analysis | Data cleaning, statistics and a Tableau dashboard of UK road accidents | [Read](https://aaryankrishna.vercel.app/projects/uk-road-safety) |
 | Cardiovascular Risk Assessment | Analysis of about 10,000 patient records | [Read](https://aaryankrishna.vercel.app/projects/cardio-risk) |
-| Amara Home Solutions | React site for browsing home services and prices | [Read](https://aaryankrishna.vercel.app/projects/amara) |
+| Amara | Home-services marketplace with live availability and safe booking | [Read](https://aaryankrishna.vercel.app/projects/amara) |
 
 The branch prediction page includes a working 2-bit predictor you can try in the browser.
 
