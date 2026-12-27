@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export default function NotFound() {
-  useDocumentMeta('Page not found: Aaryan Krishna');
+  useDocumentMeta('Page not found | Aaryan Krishna');
 
   return (
     <section className="page" style={{ paddingBlock: 'calc(var(--nav-height) + var(--space-9))', minHeight: '70svh' }}>

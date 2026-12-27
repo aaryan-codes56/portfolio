@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { LazyMotion, MotionConfig, domAnimation, m } from 'framer-motion';
+import Cursor from './components/Cursor/Cursor';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import Footer from './components/Footer/Footer';
 import Navbar from './components/Navbar/Navbar';
@@ -45,6 +46,7 @@ export default function App() {
             <Navbar />
             <Page />
             <Footer />
+            <Cursor />
           </BrowserRouter>
         </MotionConfig>
       </LazyMotion>

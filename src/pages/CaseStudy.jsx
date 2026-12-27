@@ -1,19 +1,21 @@
 import { Link, useParams } from 'react-router-dom';
 import { Icon } from '../components/Icon/Icon';
+import PredictorDemo from '../components/PredictorDemo/PredictorDemo';
 import ProjectImage from '../components/ProjectImage/ProjectImage';
-import { featuredProjects } from '../data/projects';
+import { RevealHeading, RevealMedia } from '../components/Reveal/Reveal';
+import { projects } from '../data/projects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import NotFound from './NotFound';
 import './CaseStudy.css';
 
 function CaseStudyContent({ project, next }) {
-  useDocumentMeta(`${project.title}: case study by Aaryan Krishna`, project.summary);
+  useDocumentMeta(`${project.title} | Aaryan Krishna`, project.summary);
   const images = [project.image, ...(project.gallery ?? [])];
 
   return (
     <article className="case page">
       <Link className="text-link case__back" to="/#work">All projects</Link>
-      <h1 className="case__title">{project.title}</h1>
+      <RevealHeading as="h1" className="case__title">{project.title}</RevealHeading>
       <p className="case__summary">{project.summary}</p>
 
       <dl className="case__facts">
@@ -60,6 +62,13 @@ function CaseStudyContent({ project, next }) {
             ))}
           </ol>
         </section>
+        {project.demo === 'predictor' && (
+          <section>
+            <h2>Try the 2-bit predictor</h2>
+            <p>Decide what each branch does and watch the counter learn. Once it has seen a loop, only the exit catches it out.</p>
+            <PredictorDemo />
+          </section>
+        )}
         <section>
           <h2>Key features</h2>
           <ul className="case__list">
@@ -84,9 +93,9 @@ function CaseStudyContent({ project, next }) {
       </div>
 
       {images.slice(1).map((image) => (
-        <figure className="case__figure" key={image.name}>
+        <RevealMedia className="case__figure" key={image.name}>
           <ProjectImage image={image} sizes="(min-width: 88rem) 80rem, 92vw" />
-        </figure>
+        </RevealMedia>
       ))}
 
       <nav className="case__next" aria-label="Next project">
@@ -99,10 +108,10 @@ function CaseStudyContent({ project, next }) {
 
 export default function CaseStudy() {
   const { slug } = useParams();
-  const index = featuredProjects.findIndex((item) => item.slug === slug);
+  const index = projects.findIndex((item) => item.slug === slug);
 
   if (index === -1) return <NotFound />;
 
-  const next = featuredProjects[(index + 1) % featuredProjects.length];
-  return <CaseStudyContent project={featuredProjects[index]} next={next} />;
+  const next = projects[(index + 1) % projects.length];
+  return <CaseStudyContent project={projects[index]} next={next} />;
 }

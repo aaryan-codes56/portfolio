@@ -9,6 +9,7 @@ export const skillGroups = [
       ['JavaScript', 'javascript'],
       ['Python', 'python'],
       ['SQL'],
+      ['Verilog'],
       ['HTML', 'html'],
       ['CSS', 'css'],
     ],
@@ -90,10 +91,10 @@ export const skillGroups = [
 // Newest first.
 export const experience = [
   {
-    when: 'December 2025',
-    title: 'Freelance developer, PoppinFlea',
-    body: 'Designed, built and ran the table booking system for a three-day event by Garda Patna and Poppin Event, along with its branding and social media.',
-    href: 'https://poppinflea.in/',
+    when: 'December 2025 to December 2026',
+    title: 'Freelance developer, Poppin',
+    body: 'Built the table booking system for the December 2025 event and ran its branding and social media. Returned in 2026 to rebuild the site for the three-day Winter Carnival, with bookings, vendor management and a staff dashboard.',
+    href: 'https://www.poppinflea.in/',
     hrefLabel: 'Visit the site',
   },
   {
@@ -113,14 +114,14 @@ export const leetcode = {
 };
 
 export const education = {
-  degree: 'B.Tech, Artificial Intelligence',
+  degree: 'B.Tech, Computer Science and Artificial Intelligence',
   school: 'Newton School of Technology, Rishihood University',
   period: '2024 to 2028',
-  coursework: 'Data Structures, Computer Networks',
+  coursework: 'Data Structures, Computer Networks, Modern Computer Architecture',
 };
 
 export const aboutParagraphs = [
-  'I study Artificial Intelligence at Newton School of Technology. Several of the projects here started as coursework and ended up as working software.',
-  'I like owning a product end to end, from the database schema to the last interface detail. My work so far covers a booking system used at a live event, AI career tools and data analysis on real-world datasets.',
+  'I study Computer Science and AI at Newton School of Technology. Several of the projects here started as coursework and ended up as working software.',
+  'I like owning a product end to end, from the database schema to the last interface detail. My work so far runs from a platform used at live events and AI career tools down to a processor pipeline in Verilog.',
   'Next I want to go deeper into applied AI and data engineering, and I am looking for an internship where I can do that on a real product team.',
 ];

@@ -5,44 +5,47 @@
 export const projects = [
   {
     slug: 'poppinflea',
-    title: 'PoppinFlea',
+    title: 'Poppin',
     published: true,
     summary:
-      'Table booking for a three-day event run by Garda Patna and Poppin Event, with payment checks and a door dashboard for staff.',
-    meta: 'Freelance, solo developer, December 2025',
+      'The website and organiser dashboard for a flea market brand in Patna, rebuilt for its Winter Carnival 2026 with UPI bookings, vendor management and staff logins.',
+    meta: 'Freelance, solo developer, live since December 2025',
     role: 'Solo developer',
-    date: 'December 2025',
-    stack: ['Next.js', 'Google Sheets API', 'Cloudinary', 'Nodemailer', 'CSS Modules'],
-    image: { name: 'poppin', alt: 'PoppinFlea booking form with date, seating area and colour-coded time slots', height: 900 },
-    gallery: [{ name: 'poppin-home', alt: 'PoppinFlea landing page with the event description', height: 900 }],
-    links: { live: 'https://poppinflea.in/', code: 'https://github.com/aaryan-codes56/poppin-flea' },
+    date: 'December 2025 to December 2026',
+    stack: ['Next.js', 'React', 'Google Sheets API', 'Cloudinary', 'Nodemailer', 'CSS Modules'],
+    image: { name: 'poppin', alt: 'Poppin homepage after the Winter Carnival 2026, with festive photos and an after-party booking button', height: 900 },
+    gallery: [
+      { name: 'poppin-carnival', alt: 'Winter Carnival 2026 event page with dates, timings and venue', height: 900 },
+      { name: 'poppin-after-party', alt: 'After Party booking page with red curtain artwork and early bird price', height: 900 },
+    ],
+    links: { live: 'https://www.poppinflea.in/', code: 'https://github.com/aaryan-codes56/poppin-flea' },
     problem:
-      'Organisers had a fixed number of seats across two areas and six evening slots. They needed to take bookings, confirm UPI payments by hand and still fit in walk-ins on the day.',
+      'The first version only took table bookings for one event in December 2025. A year later the organisers also needed stall enquiries, workshop and party bookings, and one place to run it all, while keeping their data in Google Sheets.',
     what:
-      'Guests choose a date, slot and area, see how full it is, pay by UPI and upload proof. Staff verify payments, check guests in, mark tables free and add walk-ins from an admin dashboard.',
+      'Visitors see the event and line-up, register for workshops and book the after party by UPI. Organisers check payments, move vendors from first enquiry to confirmed, publish brand pages and post announcements from a private dashboard.',
     contribution:
-      'I built the whole product: booking flow, API routes, Google Sheets storage, transactional emails and the admin dashboard. I also ran branding and social for the event.',
+      'I designed and built both versions alone: the public site, API routes, Google Sheets storage, emails, admin dashboard and tests. I also ran branding and social media for the first event.',
     trace: [
-      { label: 'Check slots', code: 'GET /api/getSlots', detail: 'Adds up adults per slot and area, and returns green, yellow or red. Pending bookings count, so an unverified payment still holds its seats.' },
-      { label: 'Submit', code: 'POST /api/createBooking', detail: 'Parses the multipart form, rejects any date or slot outside the event, and uploads the payment screenshot to Cloudinary.' },
-      { label: 'Enforce capacity', code: 'Sheet1!A:I', detail: 'Reads the sheet again on the server and applies the limit: 16 adults indoors, 4 in the library. A full slot replies with how many places are left.' },
-      { label: 'Verify payment', code: 'POST /api/confirmPayment', detail: 'The booking starts as Pending Verification. Staff compare the UPI reference and screenshot, then move it to Reserved.' },
-      { label: 'Confirm', code: 'nodemailer', detail: 'The guest gets an email with a reference ID. Cancelling from the dashboard sends a notice too.' },
+      { label: 'Upload proof', code: 'POST /api/after-party/upload', detail: 'The payment screenshot is resized in the browser, limited to JPG, PNG or WebP under 4 MB, and stored under a signed upload ID.' },
+      { label: 'Validate', code: 'POST /api/after-party/book', detail: 'The server checks the night, guests and UPI transaction ID again. Rate limits and a hidden field keep out repeated requests and bots.' },
+      { label: 'Stop duplicates', code: 'r.utr === values.utr', detail: 'Submitting twice returns the first booking. A transaction ID already used for another booking or workshop is refused.' },
+      { label: 'Store', code: "store.insert('afterPartyBookings')", detail: 'The booking gets a reference and its own row in Google Sheets, marked Pending verification. Guest and organiser both get an email.' },
+      { label: 'Confirm', code: 'withAdmin(handler)', detail: 'Staff compare the payment behind a signed session. Confirming, or marking the payment as not found, emails the guest.' },
     ],
     features: [
-      'Live availability for every slot and seating area',
-      'UPI payment proof uploaded with the booking',
-      'Booking lifecycle tracked from pending to reserved, arrived, completed or cancelled',
-      'On-the-spot registration for walk-in guests',
-      'Confirmation and cancellation emails with reference IDs',
+      'Bookings for stalls, tables, workshops and the after party, each with a reference number and email',
+      'Vendor pipeline from new enquiry to confirmed, with notes, follow-up dates and CSV export',
+      'Private upload links where vendors send logos and photos, reviewed and published in one step',
+      'Separate admin and staff logins, with every admin route checked on the server',
+      'Switches to close bookings, and a homepage that changes before, during and after the event',
     ],
     challenges: [
-      { title: 'Capacity rules on top of a spreadsheet', body: 'Sheets enforces nothing, so the API does. Every booking re-reads the sheet and sums adults for that exact date, slot and area before appending a row.' },
-      { title: 'A failed upload should not lose a booking', body: 'Cloudinary errors are caught and logged, and the booking continues. Staff can still reconcile it from the UPI transaction ID.' },
-      { title: 'Staff working a busy door', body: 'Status changes update the dashboard immediately and sync to Sheets in the background, so nobody waits on a spreadsheet round trip with a queue in front of them.' },
+      { title: 'Payments without a payment gateway', body: 'Guests pay by UPI directly, so the site has to make manual checks reliable. Each transaction ID works once across every booking type, and a screenshot is required.' },
+      { title: 'Two bookings at the same moment', body: 'Google Sheets has no transactions. Table bookings queue the capacity check and the save together, so two requests on the same server cannot overfill a slot.' },
+      { title: 'Protecting guest details', body: 'The rebuild moved login to the server: scrypt password hashes, signed HttpOnly cookies that expire after eight hours, and a check on every admin route.' },
     ],
     change:
-      'Reading the sheet and then appending is not atomic, so two simultaneous bookings could both pass the capacity check. A database transaction would close that gap.',
+      'Rate limits and booking locks live in the memory of each server instance. A shared store such as Redis, or a real database, would make them hold across instances.',
   },
   {
     slug: 'rexai',
@@ -81,6 +84,95 @@ export const projects = [
     ],
     change:
       'Prompt building is repeated across routes. A shared service with schema validation would remove that duplication.',
+  },
+  {
+    slug: 'branch-prediction',
+    title: 'Dynamic Branch Prediction Unit',
+    published: true,
+    summary:
+      'A branch predictor written in Verilog and built into a five-stage RISC-V pipeline, where the 2-bit version runs 1.22 times faster than always guessing not taken.',
+    meta: 'Team of five, coordinator, November 2026',
+    role: 'Coordination, architecture, integration and CPU pipeline',
+    date: 'November 2026',
+    stack: ['Verilog', 'Python', 'Icarus Verilog', 'Yosys', 'GTKWave'],
+    image: { name: 'branch-prediction', alt: 'Diagram of the five-stage RV32I pipeline with the prediction unit, above a chart of measured CPI for eight programs', height: 900 },
+    gallery: [{ name: 'branch-prediction-cpi', alt: 'Bar chart comparing measured cycles per instruction for static, 1-bit and 2-bit prediction across eight programs', height: 900 }],
+    links: {
+      live: 'https://github.com/aaryan-codes56/dynamic-branch-prediction-unit/blob/main/reports/IEEE_Project_Report.pdf',
+      code: 'https://github.com/aaryan-codes56/dynamic-branch-prediction-unit',
+    },
+    liveLabel: 'Read the report',
+    demo: 'predictor',
+    problem:
+      'A pipelined processor has to fetch the next instruction before it knows which way a branch goes. Every wrong guess throws away work and costs two cycles in this design.',
+    what:
+      'The unit guesses the direction and target of each branch at fetch time, learns from the result and flushes the pipeline when it was wrong. Static, 1-bit and 2-bit predictors run the same programs, so their cost can be measured side by side.',
+    contribution:
+      'I coordinated the team and built the architecture, top-level integration, misprediction logic, synthesis flow and the RV32I pipeline, along with the assembler and reference simulator used to check it.',
+    trace: [
+      { label: 'Look up', code: 'branch_history_table.v', detail: 'At fetch, four bits of the program counter pick one of 16 entries. Each holds a 2-bit counter.' },
+      { label: 'Predict', code: 'pred_next_pc', detail: 'If the counter says taken and the target buffer knows the address, fetch jumps there. Otherwise it continues at PC + 4.' },
+      { label: 'Resolve', code: 'mispredict = pred_next_pc != actual_next_pc', detail: 'Two stages later the branch is computed for real and compared with the guess.' },
+      { label: 'Flush', code: 'ex_correct_pc', detail: 'A wrong guess clears the two instructions behind the branch and restarts fetch at the correct address.' },
+      { label: 'Learn', code: 'update_logic.v', detail: 'The counter moves one step towards the real outcome. One loop exit is not enough to change its mind.' },
+    ],
+    features: [
+      'Static, 1-bit and 2-bit predictors selected with one parameter',
+      'Five-stage RV32I pipeline with forwarding, load stalls and performance counters',
+      'Ten self-checking testbenches, all passing',
+      'Average CPI of 1.140 with the 2-bit predictor, against 1.395 for the static baseline',
+      'Synthesised with Yosys for Xilinx 7-series, with no latches inferred',
+    ],
+    challenges: [
+      { title: 'Trusting the results', body: 'Every program run is compared with a separate instruction-set simulator: registers, memory, instruction count and cycles. Twelve bugs were injected on purpose, and the tests caught all twelve.' },
+      { title: 'Patterns that defeat the predictor', body: 'On the alternating-branch trace, both dynamic predictors scored 0 percent. On a trace where branches shared table entries, growing the table from 16 to 32 entries raised accuracy from 0 to 98.75 percent.' },
+    ],
+    change:
+      'The processor covers a subset of RV32I and has no timing results yet. Next would be a gshare predictor, jumps with a return-address stack, and place and route on an FPGA.',
+  },
+  {
+    slug: 'private-network',
+    title: 'Private Network Platform',
+    published: true,
+    summary:
+      'A private web service on four laptops and one Wi-Fi network, with its own DNS, HTTPS, load balancing and failover, and no cloud.',
+    meta: 'Team of four, DNS and testing, October to November 2026',
+    role: 'Primary DNS, test client and packet capture',
+    date: 'October to November 2026',
+    stack: ['dnsmasq', 'nginx', 'TLS 1.3', 'HTTP/2', 'Python', 'Bash', 'Wireshark'],
+    image: { name: 'private-network', alt: 'Network diagram of four Macs with primary and backup DNS, primary and standby nginx, a firewall and two backends', height: 900 },
+    gallery: [{ name: 'private-network-failover', alt: 'Terminal showing the primary DNS server stopped and the backup server answering the same query in 24 milliseconds', height: 848 }],
+    links: {
+      live: 'https://github.com/aaryan-codes56/cn-private-network-teamX/blob/main/docs/PHASE2_REPORT.pdf',
+      code: 'https://github.com/aaryan-codes56/cn-private-network-teamX',
+    },
+    liveLabel: 'Read the report',
+    problem:
+      'Cloud platforms hide name servers, load balancers and failover behind a dashboard. We wanted to build each part ourselves, then break it and see what really happens.',
+    what:
+      'A client opens a private address. Our DNS resolves it, nginx ends the HTTPS connection and shares requests between two backends. Backup DNS and automatic retries cover failures, a firewall protects the backends, and a standby edge can take over.',
+    contribution:
+      'I ran the primary DNS server, including the 30-second record lifetime behind the cutover tests, and worked as the test client and on the Wireshark captures.',
+    trace: [
+      { label: 'Resolve', code: 'dnsmasq, UDP 53', detail: 'Mac 1 answers for app.team1.test. If it stops, the client asks the backup on Mac 4, which holds the same records.' },
+      { label: 'Connect', code: 'TLS 1.3, HTTP/2', detail: 'nginx on Mac 2 completes the handshake with a certificate the clients trust, and handles encryption for both backends.' },
+      { label: 'Balance', code: 'upstream backends', detail: 'Requests alternate between two Python servers. If one fails, nginx tries the other within the same request.' },
+      { label: 'Isolate', code: 'pf anchor com.apple/team1', detail: 'A firewall on each backend accepts connections only from the edge. Direct attempts from a client time out.' },
+      { label: 'Diagnose', code: 'scripts/diagnose.sh', detail: 'A script tests DNS, IP, TCP, TLS, HTTP and the backends in order, and stops at the first layer that fails.' },
+    ],
+    features: [
+      'Primary and backup DNS with identical records',
+      'HTTPS by name with a trusted certificate and no warnings',
+      'More than 40 requests served with no client errors while one backend was down',
+      'Standby edge reached 13 seconds after a DNS change',
+      'Runbook, troubleshooting guide and screenshots for every test',
+    ],
+    challenges: [
+      { title: 'Addresses that kept changing', body: 'The college network gave three laptops new IP addresses between sessions. DNS now listens on every interface, and one script updates every config when an address moves.' },
+      { title: 'Two answers to the same question', body: 'The dig tool asks the server directly, while browsers use the system cache. After a record change the old address lasted 13 more seconds, within the 30-second limit.' },
+    ],
+    change:
+      'The active edge is still a single point of failure, because moving to the standby needs a manual DNS change. A floating virtual IP would make that automatic.',
   },
   {
     slug: 'researchscope',
@@ -229,4 +321,8 @@ export const projects = [
   },
 ];
 
-export const featuredProjects = projects;
+// The first few get a full feature on the home page. The rest appear as cards.
+const FEATURED_COUNT = 4;
+
+export const featuredProjects = projects.slice(0, FEATURED_COUNT);
+export const moreProjects = projects.slice(FEATURED_COUNT);

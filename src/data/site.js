@@ -4,12 +4,12 @@
 export const site = {
   name: 'Aaryan Krishna',
   url: 'https://aaryankrishna.vercel.app',
-  title: 'Aaryan Krishna: full-stack and AI engineering portfolio',
+  title: 'Aaryan Krishna | Portfolio',
   description:
-    'Aaryan Krishna builds full-stack products and the AI systems behind them. B.Tech AI student, class of 2028, open to software, full-stack, data and AI/ML internships.',
+    'Aaryan Krishna builds full-stack products and the AI systems behind them. B.Tech Computer Science and AI student, class of 2028, open to software, full-stack, data and AI/ML internships.',
   headline: 'I build full-stack products and the AI systems behind them.',
   intro:
-    'B.Tech Artificial Intelligence student at Newton School of Technology, Rishihood University. Open to software, frontend, full-stack, data and AI/ML internships.',
+    'B.Tech Computer Science and AI student at Newton School of Technology, Rishihood University. Open to software, frontend, full-stack, data and AI/ML internships.',
   email: 'aaryankrishna009@gmail.com',
   resume: '/Aaryan-Krishna-Resume.pdf',
   links: {

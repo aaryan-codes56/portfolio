@@ -1,4 +1,6 @@
-import { m, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import { m, useInView, useReducedMotion } from 'framer-motion';
+import './Reveal.css';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -39,4 +41,14 @@ export function RevealMedia({ className, children }) {
       {children}
     </m.div>
   );
+}
+
+// A list row whose top rule draws across when it is first seen. Children can
+// react to `.is-seen` in CSS.
+export function RevealRow({ as = 'li', className, children }) {
+  const Tag = as;
+  const ref = useRef(null);
+  const seen = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+
+  return <Tag ref={ref} className={`reveal-row ${seen ? 'is-seen' : ''} ${className}`}>{children}</Tag>;
 }

@@ -3,6 +3,23 @@
   gap: var(--space-9);
 }
 
+.work__more-title {
+  margin-top: var(--space-9);
+  font-size: var(--text-xl);
+}
+
+.work__grid {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+  margin-top: var(--space-6);
+}
+
 .work__all {
   margin-top: var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .work__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

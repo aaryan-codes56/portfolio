@@ -1,23 +1,47 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
 import './ProjectTrace.css';
 
-// Steps through a real request path from the project's code.
+const STEP_MS = 2600;
+
+// Steps through a real request path from the project's code. Plays through once
+// when it scrolls into view, and stops for good as soon as the reader takes over.
 export default function ProjectTrace({ steps, title }) {
+  const root = useRef(null);
   const [active, setActive] = useState(0);
-  const progress = active / (steps.length - 1);
+  const [taken, setTaken] = useState(false);
+  const inView = useInView(root, { amount: 0.7 });
+  const reduceMotion = useReducedMotion();
+  const last = steps.length - 1;
+  const playing = inView && !taken && !reduceMotion && active < last;
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const timer = setTimeout(() => setActive((step) => Math.min(step + 1, last)), STEP_MS);
+    return () => clearTimeout(timer);
+  }, [playing, active, last]);
+
+  const select = (index) => {
+    setTaken(true);
+    setActive(index);
+  };
 
   return (
-    <div className="trace">
-      <ol className="trace__rail" style={{ '--progress': progress, '--steps': steps.length }} aria-label={`How ${title} works, step by step`}>
+    <div className="trace" ref={root} onPointerEnter={(event) => event.pointerType === 'mouse' && setTaken(true)}>
+      <ol
+        className="trace__rail"
+        style={{ '--progress': active / last, '--steps': steps.length }}
+        aria-label={`How ${title} works, step by step`}
+      >
         {steps.map((step, index) => (
           <li key={step.label}>
             <button
               type="button"
               className={`trace__step ${index <= active ? 'is-reached' : ''}`}
               aria-current={index === active ? 'step' : undefined}
-              onPointerEnter={(event) => event.pointerType === 'mouse' && setActive(index)}
-              onFocus={() => setActive(index)}
-              onClick={() => setActive(index)}
+              onPointerEnter={(event) => event.pointerType === 'mouse' && select(index)}
+              onFocus={() => select(index)}
+              onClick={() => select(index)}
             >
               <span className="trace__dot" />
               <span className="trace__label">{step.label}</span>

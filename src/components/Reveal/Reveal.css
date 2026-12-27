@@ -1,0 +1,18 @@
+.reveal-row {
+  position: relative;
+}
+
+.reveal-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1100ms var(--ease-out);
+}
+
+.reveal-row.is-seen::before {
+  transform: scaleX(1);
+}

@@ -1,5 +1,5 @@
 // Resolves image names in projects.js to the hashed files Vite emits.
-const files = import.meta.glob('../assets/projects/*.webp', { eager: true, import: 'default' });
+const files = import.meta.glob('../assets/projects/*-{720,1440}.webp', { eager: true, import: 'default' });
 
 const fileFor = (name, width) => files[`../assets/projects/${name}-${width}.webp`];
 

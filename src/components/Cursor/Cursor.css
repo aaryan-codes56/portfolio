@@ -1,0 +1,93 @@
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+.has-cursor :is(input, textarea, select) {
+  cursor: text !important;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fast) ease;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor.cursor--native {
+  opacity: 0;
+}
+
+/* Inverts against whatever is behind it, so it stays visible on white screenshots. */
+.cursor--blend {
+  mix-blend-mode: difference;
+}
+
+.cursor span {
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  transition: scale var(--fast) var(--ease-out);
+}
+
+.cursor__ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgb(255 255 255 / 0.65);
+  transition: scale var(--medium) var(--ease-out), background-color var(--fast) ease, opacity var(--fast) ease;
+}
+
+.cursor--link .cursor__ring {
+  scale: 1.55;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.cursor--link .cursor__dot {
+  scale: 0.6;
+}
+
+.cursor.is-pressed .cursor__ring {
+  scale: 0.75;
+}
+
+.cursor__label {
+  display: grid;
+  place-items: center;
+  width: 6.25rem;
+  height: 6.25rem;
+  padding: var(--space-3);
+  background: var(--accent);
+  color: var(--on-light);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  scale: 0;
+  transition: scale var(--medium) var(--ease-out);
+}
+
+.cursor--label .cursor__label {
+  scale: 1;
+}
+
+.cursor--label.is-pressed .cursor__label {
+  scale: 0.9;
+}
+
+.cursor--label .cursor__ring,
+.cursor--label .cursor__dot {
+  opacity: 0;
+}

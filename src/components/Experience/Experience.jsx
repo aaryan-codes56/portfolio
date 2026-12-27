@@ -1,7 +1,8 @@
 import { experience, leetcode } from '../../data/profile';
 import { site } from '../../data/site';
+import CountUp from '../CountUp/CountUp';
 import { Icon } from '../Icon/Icon';
-import { RevealHeading } from '../Reveal/Reveal';
+import { RevealHeading, RevealRow } from '../Reveal/Reveal';
 import './Experience.css';
 
 export default function Experience() {
@@ -11,7 +12,7 @@ export default function Experience() {
 
       <ol className="timeline">
         {experience.map((item) => (
-          <li className="timeline__item" key={item.title}>
+          <RevealRow className="timeline__item" key={item.title}>
             <p className="timeline__when">{item.when}</p>
             <div>
               <h3 className="timeline__title">{item.title}</h3>
@@ -22,12 +23,17 @@ export default function Experience() {
                 </a>
               )}
             </div>
-          </li>
+          </RevealRow>
         ))}
-        <li className="timeline__item">
+        <RevealRow className="timeline__item">
           <p className="timeline__when">Ongoing</p>
           <div>
-            <h3 className="timeline__title">{leetcode.solved} LeetCode problems solved</h3>
+            <h3 className="timeline__title"><CountUp value={leetcode.solved} /> LeetCode problems solved</h3>
+            <div className="timeline__split" aria-hidden="true">
+              {['easy', 'medium', 'hard'].map((level) => (
+                <span className={`timeline__part timeline__part--${level}`} style={{ flexGrow: leetcode[level] }} key={level} />
+              ))}
+            </div>
             <p className="timeline__body">
               {leetcode.easy} easy, {leetcode.medium} medium and {leetcode.hard} hard.
             </p>
@@ -35,7 +41,7 @@ export default function Experience() {
               View the profile <Icon name="external" size={14} />
             </a>
           </div>
-        </li>
+        </RevealRow>
       </ol>
     </section>
   );

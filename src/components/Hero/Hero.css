@@ -1,7 +1,57 @@
 .hero {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 100svh;
   padding-top: var(--nav-height);
+}
+
+/* A dot field that lights up around the pointer. */
+.hero__field,
+.hero__field-lit {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+}
+
+.hero__field {
+  --dot: #262b33;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(#000, transparent 32%);
+  mask-image: linear-gradient(#000, transparent 32%);
+  animation: hero-fade 1400ms ease both;
+}
+
+.hero__field-lit {
+  --dot: var(--accent);
+  opacity: 0.75;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero__word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  white-space: pre;
+}
+
+.hero__word > span {
+  display: inline-block;
+  animation: hero-word 1000ms var(--ease-out) both;
+  animation-delay: var(--delay);
+}
+
+@keyframes hero-word {
+  from {
+    transform: translateY(112%);
+  }
 }
 
 .hero__inner {
@@ -60,11 +110,33 @@
 
 .hero__portrait {
   width: 7.5rem;
+  animation: hero-portrait 1100ms var(--ease-out) 160ms both;
+}
+
+.hero__portrait img {
+  width: 100%;
   height: auto;
   border-radius: var(--radius-md);
 }
 
+@keyframes hero-portrait {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(24px);
+  }
+
+  to {
+    clip-path: inset(-20%);
+  }
+}
+
 @media (min-width: 56rem) {
+  /* Strongest behind the portrait, faint behind the text. */
+  .hero__field {
+    -webkit-mask-image: radial-gradient(70% 85% at 78% 45%, #000 30%, transparent);
+    mask-image: radial-gradient(70% 85% at 78% 45%, #000 30%, transparent);
+  }
+
   .hero__inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);

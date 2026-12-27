@@ -96,6 +96,8 @@ code {
 
 .section {
   padding-block: var(--space-9);
+  /* Menu links land on the heading rather than on the padding above it. */
+  scroll-margin-top: calc(var(--space-7) - var(--space-9));
 }
 
 .section-title {

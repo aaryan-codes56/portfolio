@@ -2,7 +2,6 @@
   display: grid;
   gap: var(--space-2);
   padding-block: var(--space-5);
-  border-top: 1px solid var(--line);
 }
 
 .timeline__when {
@@ -21,6 +20,38 @@
   max-width: 62ch;
   margin-top: var(--space-2);
   color: var(--muted);
+}
+
+.timeline__split {
+  display: flex;
+  gap: 3px;
+  max-width: 26rem;
+  margin-top: var(--space-3);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1200ms var(--ease-out) 150ms;
+}
+
+.is-seen .timeline__split {
+  transform: scaleX(1);
+}
+
+.timeline__part {
+  flex-basis: 0;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.timeline__part--easy {
+  background: #6d675c;
+}
+
+.timeline__part--medium {
+  background: #a2947b;
+}
+
+.timeline__part--hard {
+  background: var(--accent);
 }
 
 .timeline__link {

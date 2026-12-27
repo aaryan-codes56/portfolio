@@ -2,7 +2,7 @@
 // right title and preview tags, and writes the sitemap.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { featuredProjects } from '../src/data/projects.js';
+import { projects } from '../src/data/projects.js';
 import { site } from '../src/data/site.js';
 
 const dist = join(import.meta.dirname, '..', 'dist');
@@ -27,13 +27,13 @@ function withMeta(html, { title, description, url }) {
 
 const urls = [`${site.url}/`];
 
-for (const project of featuredProjects) {
+for (const project of projects) {
   const url = `${site.url}/projects/${project.slug}`;
   const directory = join(dist, 'projects', project.slug);
   await mkdir(directory, { recursive: true });
   await writeFile(
     join(directory, 'index.html'),
-    withMeta(shell, { title: `${project.title}: case study by ${site.name}`, description: project.summary, url }),
+    withMeta(shell, { title: `${project.title} | ${site.name}`, description: project.summary, url }),
   );
   urls.push(url);
 }
