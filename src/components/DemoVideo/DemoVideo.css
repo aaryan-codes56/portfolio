@@ -1,0 +1,19 @@
+.demo-video {
+  margin-top: var(--space-7);
+}
+
+.demo-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.demo-video figcaption {
+  max-width: 68ch;
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

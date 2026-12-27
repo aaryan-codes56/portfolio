@@ -7,6 +7,10 @@
   cursor: text !important;
 }
 
+.has-cursor video {
+  cursor: auto !important;
+}
+
 .cursor {
   position: fixed;
   top: 0;

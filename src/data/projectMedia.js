@@ -9,3 +9,7 @@ export function imageSources(name) {
     srcSet: `${fileFor(name, 720)} 720w, ${fileFor(name, 1440)} 1440w`,
   };
 }
+
+const videos = import.meta.glob('../assets/videos/*.mp4', { eager: true, import: 'default' });
+
+export const videoSource = (name) => videos[`../assets/videos/${name}.mp4`];

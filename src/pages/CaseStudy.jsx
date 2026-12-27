@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Icon } from '../components/Icon/Icon';
+import DemoVideo from '../components/DemoVideo/DemoVideo';
 import PredictorDemo from '../components/PredictorDemo/PredictorDemo';
 import ProjectImage from '../components/ProjectImage/ProjectImage';
 import { RevealHeading, RevealMedia } from '../components/Reveal/Reveal';
@@ -28,12 +29,17 @@ function CaseStudyContent({ project, next }) {
         {project.links.live && (
           <li><a className="button button--primary" href={project.links.live} target="_blank" rel="noreferrer">{project.liveLabel ?? 'Open live site'} <Icon name="external" /></a></li>
         )}
-        <li><a className={`button ${project.links.live ? 'button--secondary' : 'button--primary'}`} href={project.links.code} target="_blank" rel="noreferrer">View code <Icon name="external" /></a></li>
+        {project.video && <li><a className="button button--primary" href="#demo">Watch the demo</a></li>}
+        <li><a className={`button ${project.links.live || project.video ? 'button--secondary' : 'button--primary'}`} href={project.links.code} target="_blank" rel="noreferrer">View code <Icon name="external" /></a></li>
       </ul>
 
-      <figure className="case__figure">
-        <ProjectImage image={images[0]} sizes="(min-width: 88rem) 80rem, 92vw" loading="eager" />
-      </figure>
+      {project.video ? (
+        <DemoVideo video={project.video} />
+      ) : (
+        <figure className="case__figure">
+          <ProjectImage image={images[0]} sizes="(min-width: 88rem) 80rem, 92vw" loading="eager" />
+        </figure>
+      )}
 
       <div className="case__body">
         <section>

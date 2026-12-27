@@ -4,7 +4,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import './Cursor.css';
 
 const TRAIL = { stiffness: 520, damping: 38, mass: 0.5 };
-const NATIVE = 'input, textarea, select';
+const NATIVE = 'input, textarea, select, video';
 const INTERACTIVE = 'a, button, label, [role="button"]';
 
 function describe(target) {

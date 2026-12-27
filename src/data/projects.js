@@ -179,16 +179,25 @@ export const projects = [
     title: 'ResearchScope AI',
     summary:
       'An agentic research assistant that turns a medical question into a sourced report, using classical NLP before any language model is involved.',
-    meta: 'Team project, 2026',
-    role: 'Team project',
+    meta: 'Team of four, backend and integration, 2026',
+    role: 'Backend and integration',
     date: 'February to April 2026',
     stack: ['Python', 'LangGraph', 'Groq', 'Streamlit', 'NLTK', 'scikit-learn'],
     image: { name: 'researchscope', alt: 'ResearchScope AI application running on Streamlit', height: 900 },
-    links: { live: 'https://researchscope2.streamlit.app/', code: 'https://github.com/AradhyaTiwari10/researchscope-nlp-healthcare' },
+    video: {
+      name: 'researchscope',
+      poster: 'researchscope-demo',
+      width: 1440,
+      height: 900,
+      alt: 'ResearchScope AI finding medical sources on diabetes, extracting an article and listing its main topic',
+      caption: 'A real run on my own machine: search, text extraction and topic analysis for a question on diabetes. The final step, the written report, is not shown.',
+    },
+    links: { code: 'https://github.com/AradhyaTiwari10/researchscope-nlp-healthcare' },
     problem:
       'Medical research is spread across many sources, and a language model on its own can produce confident summaries that are not anchored in any of them.',
     what:
       'Given a healthcare question, the agent finds and reads trusted articles, scores their sentences and topics statistically, then writes a structured report that can be exported as a PDF.',
+    contribution: 'I worked on the backend and integration.',
     trace: [
       { label: 'Check scope', code: 'is_medical_query()', detail: 'A deterministic check confirms the question is medical. Anything else is rejected before any search runs.' },
       { label: 'Search', code: 'search_web()', detail: 'DuckDuckGo retrieval gathers source URLs for the question.' },

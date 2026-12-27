@@ -20,6 +20,7 @@ export default function ProjectCard({ project }) {
       <p className="card__summary">{project.summary}</p>
       <ul className="card__links">
         <li><Link className="text-link" to={caseStudy}>Read the case study</Link></li>
+        {project.video && <li><Link className="text-link" to={`${caseStudy}#demo`}>Watch the demo</Link></li>}
         {project.links.live && (
           <li>
             <a className="text-link" href={project.links.live} target="_blank" rel="noreferrer">
