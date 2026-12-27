@@ -12,7 +12,7 @@ export default function FeaturedProject({ project, flip }) {
     <article className={`feature ${flip ? 'feature--flip' : ''}`}>
       <RevealMedia className="feature__media">
         <Link to={caseStudy} tabIndex={-1} aria-hidden="true" data-cursor="Open case study">
-          <ProjectImage image={project.image} sizes="(min-width: 64rem) 58vw, 100vw" className="feature__image" />
+          <ProjectImage image={project.image} sizes="(min-width: 64rem) min(40rem, 52vw), calc(100vw - 2.5rem)" className="feature__image" />
         </Link>
       </RevealMedia>
 

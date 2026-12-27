@@ -37,7 +37,7 @@ function CaseStudyContent({ project, next }) {
         <DemoVideo video={project.video} />
       ) : (
         <figure className="case__figure">
-          <ProjectImage image={images[0]} sizes="(min-width: 88rem) 80rem, 92vw" loading="eager" />
+          <ProjectImage image={images[0]} sizes="min(70rem, calc(100vw - 2.5rem))" loading="eager" />
         </figure>
       )}
 
@@ -100,7 +100,7 @@ function CaseStudyContent({ project, next }) {
 
       {images.slice(1).map((image) => (
         <RevealMedia className="case__figure" key={image.name}>
-          <ProjectImage image={image} sizes="(min-width: 88rem) 80rem, 92vw" />
+          <ProjectImage image={image} sizes="min(70rem, calc(100vw - 2.5rem))" />
         </RevealMedia>
       ))}
 

@@ -12,7 +12,7 @@ export default function ProjectCard({ project }) {
     <article className="card">
       <RevealMedia className="card__media">
         <Link to={caseStudy} tabIndex={-1} aria-hidden="true" data-cursor="Open case study">
-          <ProjectImage image={project.image} sizes="(min-width: 48rem) 36rem, 92vw" className="card__image" />
+          <ProjectImage image={project.image} sizes="(min-width: 48rem) min(34rem, 46vw), calc(100vw - 2.5rem)" className="card__image" />
         </Link>
       </RevealMedia>
       <h4 className="card__title"><Link to={caseStudy}>{project.title}</Link></h4>
