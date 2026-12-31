@@ -94,6 +94,55 @@ export const projects = [
       'The check on rewrites is also done by a model, so it can miss things. A fixed set of good and bad rewrites would show how often that happens.',
   },
   {
+    slug: 'firewild',
+    title: 'fireWild',
+    published: true,
+    summary:
+      'Predicts where an active wildfire will be burning the next day, and tests honestly whether deep learning beats simpler models at it.',
+    meta: 'Team of five, models and evaluation, October to November 2026',
+    role: 'Neural networks, leakage controls and evaluation',
+    date: 'October to November 2026',
+    stack: ['Python', 'PyTorch', 'XGBoost', 'LightGBM', 'scikit-learn', 'NumPy'],
+    image: { name: 'firewild', alt: 'Three regions shown as maps of elevation, vegetation, wind speed and fire danger, beside the fire today and the fire the next day', height: 900 },
+    gallery: [
+      { name: 'firewild-map', alt: 'One test region with the fire today, the real fire the next day, predictions from four models, and the false alarms and missed fire of the combined model', height: 773 },
+      { name: 'firewild-results', alt: 'Bar charts of six models on three test splits, where the tree models match or beat the neural networks', height: 454 },
+    ],
+    links: {
+      live: 'https://github.com/vedant21-ctr/fireWild/blob/main/FireWild_Project_Report.pdf',
+      code: 'https://github.com/vedant21-ctr/fireWild',
+    },
+    liveLabel: 'Read the report',
+    problem:
+      'Only about 1 percent of the map burns on a given day, so a model can look accurate while finding no fire at all. The public dataset also has hidden shortcuts that make models score better than they really are.',
+    what:
+      'For each square kilometre of a 64 by 64 km region, the models estimate the chance of fire tomorrow from today\'s fire, wind, weather, terrain and vegetation. Tree models, neural networks and a mix of both are compared on the same tests.',
+    contribution:
+      'I built the CNN and U-Net, the strictest test split, the position-leak test and the combined model, then re-ran every experiment for the final report. A teammate built the first pipeline, prototype and dashboard.',
+    trace: [
+      { label: 'Split', code: 'derive_strict_columns()', detail: 'The strict test keeps only places and weeks the models never trained on. That leaves 405 regions out of 18,545, but they are a fair test.' },
+      { label: 'Describe', code: 'patch_features()', detail: 'Each square kilometre gets 32 features, such as distance to the fire, whether the wind blows towards it and how dry the air is.' },
+      { label: 'Train', code: 'random_crop()', detail: 'The networks train on random 32 by 32 crops, so they cannot learn that fire is usually in the middle of the map.' },
+      { label: 'Combine', code: 'fit_fusion()', detail: 'Tree and network predictions are blended with weights learned on validation data. Test data is used only for the final score.' },
+      { label: 'Compare', code: 'paired_bootstrap_delta()', detail: 'Models are compared on the same 500 random resamples of regions, to show whether a gap is real or just luck.' },
+    ],
+    features: [
+      'Ten models compared, from simple baselines to a U-Net with extra inputs',
+      'Three test splits: new weeks, new places, and both at once',
+      'Best model about 19 times better than chance on the strictest test (LightGBM, PR-AUC 0.124)',
+      'A 95 percent interval on every main score, so small gaps are not oversold',
+      'More than 40 automated tests, including checks that no input reveals the answer',
+      'One script that runs every experiment and can resume if interrupted',
+    ],
+    challenges: [
+      { title: 'A model that cheats by position', body: 'Every map is centred on a fire, so a network can score well just by guessing the middle. Trained on full maps, the U-Net went from 0.101 to 0.190 on the strictest test. We report that as a leak, not a result.' },
+      { title: 'Test data that was not really new', body: 'About 95 percent of the official test regions share terrain with a training region. The stricter splits remove that overlap.' },
+      { title: 'Deep learning did not win', body: 'On the main score, neither the networks nor the combined model we selected beat the best tree model on any of the three splits. The features already carried most of what the networks could learn, and we said so in the report.' },
+    ],
+    change:
+      'The strict test is small, so its scores are uncertain, and the data has no dates or coordinates. Next I would use a dataset with both, and test on a whole fire season the models have not seen.',
+  },
+  {
     slug: 'branch-prediction',
     title: 'Dynamic Branch Prediction Unit',
     published: true,
@@ -348,7 +397,7 @@ export const projects = [
 ];
 
 // The first few get a full feature on the home page. The rest appear as cards.
-const FEATURED_COUNT = 4;
+const FEATURED_COUNT = 5;
 
 export const featuredProjects = projects.slice(0, FEATURED_COUNT);
 export const moreProjects = projects.slice(FEATURED_COUNT);
