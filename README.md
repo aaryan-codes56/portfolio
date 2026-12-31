@@ -4,7 +4,7 @@ My portfolio site, with a case study for each project: the problem, how it works
 
 **Live site: [aaryankrishna.vercel.app](https://aaryankrishna.vercel.app)**
 
-I am a B.Tech Computer Science and AI student at Newton School of Technology, Rishihood University (class of 2028),
+I am a B.Tech Computer Science and AI student at Newton School of Technology, Rishihood University,
 open to software, full-stack, data and AI/ML internships.
 Contact me by [email](mailto:aaryankrishna009@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/aaryan-krishna-840217317/).
 
