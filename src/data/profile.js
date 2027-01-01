@@ -62,6 +62,8 @@ export const skillGroups = [
     name: 'AI, ML and generative AI',
     skills: [
       ['PyTorch', 'pytorch'],
+      ['Hugging Face'],
+      ['ONNX'],
       ['scikit-learn', 'scikit'],
       ['XGBoost'],
       ['LightGBM'],
