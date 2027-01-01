@@ -94,6 +94,55 @@ export const projects = [
       'The check on rewrites is also done by a model, so it can miss things. A fixed set of good and bad rewrites would show how often that happens.',
   },
   {
+    slug: 'mizaaj',
+    title: 'Mizaaj',
+    published: true,
+    summary:
+      'Reads the mood of Hinglish text. A small model I fine-tuned scored about the same as Gemini 3.5 Flash-Lite on 2,970 test tweets, and it runs inside your browser.',
+    meta: 'Solo project, January 2027',
+    role: 'Solo developer',
+    date: 'January 2027',
+    stack: ['Python', 'PyTorch', 'Hugging Face', 'ONNX', 'scikit-learn', 'Gemini API'],
+    image: { name: 'mizaaj', alt: 'Mizaaj demo reading the Hinglish sentence kya mast gaana hai yaar, dil khush ho gaya as positive with 90 percent confidence', height: 900 },
+    gallery: [
+      { name: 'mizaaj-results', alt: 'Bar chart of macro F1 on the test tweets: this demo 0.732, the full-size model 0.739, Gemini 0.735, Qwen 0.706, simple word statistics 0.686 and always saying neutral 0.178', height: 442 },
+      { name: 'mizaaj-mistakes', alt: 'Bar chart of the causes of 100 mistakes: 31 wrong original labels, 28 tweets that are not Hinglish, 26 plain errors, 7 mixed feelings, 6 sarcasm and 2 missing context', height: 442 },
+    ],
+    links: {
+      live: 'https://huggingface.co/spaces/aaryan090606/hinglish-sentiment',
+      code: 'https://github.com/aaryan-codes56/hinglish-sentiment-model',
+    },
+    liveLabel: 'Try the demo',
+    problem:
+      'Hinglish is Hindi typed in English letters and mixed with English, with no fixed spelling. Large models can read it, but each comment costs money, takes about a second and leaves your device. I wanted to know if a small model could do the job as well.',
+    what:
+      'Mizaaj labels a sentence negative, neutral or positive. I trained two small models and compared them with Gemini and a simple baseline on the same tweets, then shrank the best one until it could run on a web page.',
+    contribution:
+      'I built the project alone: the data checks, training, Gemini comparison, scoring, error analysis, the smaller model and the browser demo.',
+    trace: [
+      { label: 'Clean', code: 'without_near_copies()', detail: 'Training tweets that nearly match a validation or test tweet are removed, so the model is not tested on something it has already seen. That leaves 13,016.' },
+      { label: 'Train', code: 'train_all()', detail: 'hing-roberta and Qwen each get three learning rates, and the best setting is trained with three random seeds to show how much luck matters.' },
+      { label: 'Compare', code: 'average_difference()', detail: 'Every model answers the same 2,970 tweets once. 2,000 random resamples show whether a gap is real or just luck.' },
+      { label: 'Shrink', code: 'shrink()', detail: 'Storing the weights as 8-bit numbers takes the model from 1,112 MB to 280 MB, for a drop of 0.007 in macro F1.' },
+      { label: 'Run', code: 'pipeline(\'text-classification\')', detail: 'The demo downloads the small model once and runs it in the browser, so what you type is never sent anywhere.' },
+    ],
+    features: [
+      'Macro F1 of 0.740 against 0.735 for Gemini, a gap too small to call',
+      'Clearly ahead of a small Qwen model (0.706) and a simple baseline (0.686)',
+      'About 8 ms per comment on a laptop processor, against about 1.1 seconds for a Gemini request',
+      'A 95 percent interval on every main score, with the comparison fixed before any test score existed',
+      'Model published on Hugging Face, with every saved answer and report in the repository',
+      'More than 100 automated tests, including checks for copied tweets between training and test data',
+    ],
+    challenges: [
+      { title: 'Making the comparison fair', body: 'It is easy to keep adjusting until your own model wins. The rules and the main comparison were written down first, each model answered the test once, and the result is reported as no clear difference, not a win.' },
+      { title: 'The newer model did not win', body: 'Qwen is newer, but it scored lower and got worse after two passes over the data. hing-roberta had already read a lot of Hinglish, which is probably why it did better.' },
+      { title: 'Mistakes that may not be mistakes', body: 'I sorted 100 errors by cause. An AI assistant suggested each cause and I made the final choice. 31 looked like wrong labels in the dataset, and 28 were not really Hinglish.' },
+    ],
+    change:
+      'Sarcasm still fools it, and the test kept only tweets where both annotators agreed, so real comments are probably harder. Next I would collect fresh Hinglish comments from outside Twitter and label them myself.',
+  },
+  {
     slug: 'firewild',
     title: 'fireWild',
     published: true,
@@ -397,7 +446,7 @@ export const projects = [
 ];
 
 // The first few get a full feature on the home page. The rest appear as cards.
-const FEATURED_COUNT = 5;
+const FEATURED_COUNT = 6;
 
 export const featuredProjects = projects.slice(0, FEATURED_COUNT);
 export const moreProjects = projects.slice(FEATURED_COUNT);
