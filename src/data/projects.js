@@ -94,6 +94,55 @@ export const projects = [
       'The check on rewrites is also done by a model, so it can miss things. A fixed set of good and bad rewrites would show how often that happens.',
   },
   {
+    slug: 'recount',
+    title: 'Recount',
+    published: true,
+    summary:
+      'Ask a database or a CSV file a question in plain English. It writes the SQL, runs it read-only and ticks every number in the answer that code found in the result.',
+    meta: 'Solo project, January 2027',
+    role: 'Solo developer',
+    date: 'December 2026 to January 2027',
+    stack: ['LangGraph', 'FastAPI', 'Next.js', 'TypeScript', 'SQLite', 'PostgreSQL', 'Gemini API'],
+    image: { name: 'recount', alt: 'Recount answering which five Formula 1 drivers won the most races, with a tick beside each number and a bar chart below', height: 900 },
+    gallery: [
+      { name: 'recount-home', alt: 'Recount home page with the headline Ask your data a question, check the answer yourself, above a question box and four sample databases', height: 900 },
+      { name: 'recount-accuracy', alt: 'Accuracy page: 26 of 100 right with only the table definitions, 45 with matching columns and stored values, 43 when it also runs and repairs the query', height: 837 },
+    ],
+    links: {
+      live: 'https://ai-data-analyst-frontend-gamma.vercel.app',
+      code: 'https://github.com/aaryan-codes56/ai-data-analyst-agent',
+    },
+    liveLabel: 'Try the demo',
+    problem:
+      'AI can turn a question into SQL, but a wrong query usually returns a normal-looking table. Someone who does not read SQL has no way to tell a right answer from a confident wrong one.',
+    what:
+      'You ask about a sample database or your own CSV file and get a sentence, a chart, the table, the assumptions and the SQL. It asks back when a question is unclear and refuses when the data cannot answer it.',
+    contribution:
+      'I built the project alone: the agent, the safe SQL runner, the number check, the interface, the evaluation and the deployment.',
+    trace: [
+      { label: 'Look up', code: 'retrieve()', detail: 'Embeddings find the 20 columns closest in meaning to the question. An exact word match finds stored values, so the AI does not have to guess how they are written.' },
+      { label: 'Write', code: 'decide_and_write()', detail: 'One Gemini call decides whether to answer, ask back or refuse, and writes the SQL with its assumptions.' },
+      { label: 'Check', code: 'check_sql()', detail: 'The query is parsed, and only a single SELECT is allowed. SQLite\'s own permission system then checks it a second time.' },
+      { label: 'Run', code: 'run_sql()', detail: 'It runs in a separate process on a read-only file, for at most 5 seconds and 1,000 rows. An error, an empty result or a hidden tie goes back for repair, at most twice.' },
+      { label: 'Verify', code: 'check_numbers()', detail: 'Code looks for every number of the written answer in the result. If one has no source, the sentence is not shown.' },
+    ],
+    features: [
+      'Right on 43 of 100 unseen questions from BIRD Mini-Dev, a hard public benchmark',
+      'Looking up columns and values raised the score from 26 to 45, far more than luck explains',
+      'Select a ticked number to see the exact table cell it came from',
+      'Each step appears live while the agent works',
+      'Uploaded files are deleted as soon as the answer is sent',
+      'More than 500 automated tests, including 26 that attack the SQL runner',
+    ],
+    challenges: [
+      { title: 'Wrong answers that look right', body: 'I read all 57 wrong answers from the test. 56 of them returned a believable result with no error. That is why the SQL and assumptions are always shown, and why the site publishes its own score.' },
+      { title: 'A smarter agent that was not more accurate', body: 'Repairing queries did not raise the score: 43 against 45 without it, too close to call. I also built an AI review step, but it fixed one question and broke another, so I removed it. The site uses the full agent because only that version can refuse or ask back.' },
+      { title: 'Stopping a slow query', body: 'SQLite\'s timer only runs between its internal steps, and one test query was still going after 25 seconds with a 5-second limit. Each query now has its own process, which can always be stopped.' },
+    ],
+    change:
+      'The most common mistake is counting rows that a join has repeated. Next I would add a check for that and measure it on new questions, because I have already studied these 100.',
+  },
+  {
     slug: 'mizaaj',
     title: 'Mizaaj',
     published: true,
@@ -446,7 +495,7 @@ export const projects = [
 ];
 
 // The first few get a full feature on the home page. The rest appear as cards.
-const FEATURED_COUNT = 6;
+const FEATURED_COUNT = 7;
 
 export const featuredProjects = projects.slice(0, FEATURED_COUNT);
 export const moreProjects = projects.slice(FEATURED_COUNT);

@@ -14,6 +14,7 @@ Contact me by [email](mailto:aaryankrishna009@gmail.com) or on [LinkedIn](https:
 | --- | --- | --- |
 | Poppin | Website and organiser dashboard for a flea market brand in Patna | [Read](https://aaryankrishna.vercel.app/projects/poppinflea) |
 | RexAI | Compares a job posting with your resume, then helps you fix the gaps and practise | [Read](https://aaryankrishna.vercel.app/projects/rexai) |
+| Recount | Answers questions about a database or CSV file, and checks every number against the result | [Read](https://aaryankrishna.vercel.app/projects/recount) |
 | Mizaaj | Small Hinglish sentiment model that scores level with Gemini and runs in the browser | [Read](https://aaryankrishna.vercel.app/projects/mizaaj) |
 | fireWild | Predicts where a wildfire will burn the next day, comparing tree models with neural networks | [Read](https://aaryankrishna.vercel.app/projects/firewild) |
 | Dynamic Branch Prediction Unit | Branch predictor in Verilog, built into a five-stage RISC-V pipeline | [Read](https://aaryankrishna.vercel.app/projects/branch-prediction) |
@@ -67,7 +68,7 @@ Text lives in data files, so most updates do not touch the components.
 
 ### Add a project
 
-1. Add an entry to `src/data/projects.js`. The first six projects get a full feature on the home page, and the rest
+1. Add an entry to `src/data/projects.js`. The first seven projects get a full feature on the home page, and the rest
    appear as cards.
 2. Save its screenshot in `src/assets/projects/` at three widths: `<name>-720.webp`, `<name>-1080.webp` and
    `<name>-1440.webp`. With `cwebp` installed:
