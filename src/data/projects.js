@@ -207,10 +207,11 @@ export const projects = [
       { name: 'firewild-results', alt: 'Bar charts of six models on three test splits, where the tree models match or beat the neural networks', height: 454 },
     ],
     links: {
-      live: 'https://github.com/vedant21-ctr/fireWild/blob/main/FireWild_Project_Report.pdf',
+      live: 'https://huggingface.co/spaces/aaryan090606/fireWild',
       code: 'https://github.com/vedant21-ctr/fireWild',
+      report: 'https://github.com/vedant21-ctr/fireWild/blob/main/FireWild_Project_Report.pdf',
     },
-    liveLabel: 'Read the report',
+    liveLabel: 'Try the demo',
     problem:
       'Only about 1 percent of the map burns on a given day, so a model can look accurate while finding no fire at all. The public dataset also has hidden shortcuts that make models score better than they really are.',
     what:

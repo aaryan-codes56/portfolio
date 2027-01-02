@@ -31,6 +31,9 @@ function CaseStudyContent({ project, next }) {
         )}
         {project.video && <li><a className="button button--primary" href="#demo">Watch the demo</a></li>}
         <li><a className={`button ${project.links.live || project.video ? 'button--secondary' : 'button--primary'}`} href={project.links.code} target="_blank" rel="noreferrer">View code <Icon name="external" /></a></li>
+        {project.links.report && (
+          <li><a className="button button--secondary" href={project.links.report} target="_blank" rel="noreferrer">Read the report <Icon name="external" /></a></li>
+        )}
       </ul>
 
       {project.video ? (
